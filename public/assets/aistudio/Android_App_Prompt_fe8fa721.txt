@@ -1,0 +1,45 @@
+I have attached my single-file web application `index.html` ("مسیر ۳۶۵ روزه مهندسی هوش مصنوعی — نسخه ویژه کلاس هفتم"). Please audit, fix, optimize, and convert it into a native-feeling, high-craft Persian (RTL) Android application.
+
+CRITICAL AUDIT, BUG-FIX & PERFORMANCE PASS (DO THIS FIRST):
+Before finalizing the build, thoroughly inspect the attached `index.html` and fix any issues you find:
+1. Layout & Overflow Fixes: Fix ANY element, text, badge, code block, dialogue, modal, card, button, calendar cell, or input field that overflows its container, clips horizontally/vertically, wraps awkwardly, or gets covered by Android system bars (status bar, gesture/navigation bar, display cutout). Ensure strict `max-width: 100%`, proper flex/grid shrinking (`min-width: 0`), safe word wrapping, and smooth scrolling on small phones, large phones, and tablets.
+2. Bug & Logic Fixes: Audit all JavaScript/state logic (day switching, streak calculation, 365-day calendar mapping, exam score clamping/totals, project status persistence, JSON export/import validation, modal/drawer open-close states, and confirmation dialogs) and fix any runtime errors, edge cases, or broken interactions. Ensure the Android hardware/gesture Back button closes open modals/drawers before exiting the app.
+3. Lag & Performance Optimization: Eliminate any jank, lag, or unnecessary re-renders. Optimize tab switching, 365-day calendar rendering, scroll performance (60fps smooth scrolling), timer ticks (no memory leaks or stacked intervals), and local storage reads/writes.
+
+CRITICAL LOCALIZATION & CONTENT RULE:
+- These instructions are in English for maximum technical clarity, BUT the resulting Android app MUST be 100% Persian (`fa`, Right-to-Left layout `dir="rtl"`), preserving ALL existing Persian copy, lesson content, 12-month roadmap (`ROADMAP_MONTHS`), `EXACT_FIRST_14_DAYS`, 15 exams (`EXAM_TEMPLATES`), 12 projects (`DEFAULT_PROJECTS`), free resources (`RESOURCES`), Persian digits (`۰-۹` via `toFa`), Solar Hijri month names (`فروردین`–`اسفند`), and weekdays (`شنبه`–`جمعه`).
+- Do NOT translate UI labels, menus, buttons, modals, toasts, or curriculum data into English. Keep Python code snippets, technical terms (`print`, `input`, `if/else`, `def`, `pandas`, `NumPy`), and URLs in LTR containers (`direction: ltr`).
+
+1. ARCHITECTURE & TECH STACK:
+- Build a clean, maintainable Android project (Kotlin + Jetpack Compose preferred; only use a WebView/Capacitor wrapper if native conversion is not supported, while keeping the exact same polish and offline reliability).
+- Offline-first: all 365 days of lessons, roadmap, exams, projects, timer, and analytics must work completely offline.
+- Persistent local storage equivalent to `localStorage` (`ai_eng_365_grade7_dark_v2`): preserve `progress` (math, python, english, review, optional, notes), `exams`, `projects`, `germanSessions`, `selectedDay`, `selectedMonthFilter`, and `settings` across app restarts.
+
+2. VISUAL DESIGN, COLOR SYSTEM & THEME:
+- Strict Dark Mode first (`#09090C` background with subtle radial ambient glows: warm orange `rgba(255, 133, 0, 0.10)` and soft indigo `rgba(99, 102, 241, 0.06)`).
+- Surfaces & borders: sidebar/header `#101015`, cards `#15151C`, elevated/hover `#1D1D26`, borders `#2A2A37`.
+- Text hierarchy: primary `#FFFFFF`, muted `#A1A1B2`, subtle `#717184`.
+- Brand accent: `#FF8500` (hover/active `#FF9B26`, soft fill `rgba(255, 133, 0, 0.14)`, border `rgba(255, 133, 0, 0.36)`).
+- Use tabular numerals (`tnum`) on all counters, percentages, timers, dates, and exam scores.
+
+3. TYPOGRAPHY & RTL POLISH:
+- Primary Persian font: `Vazirmatn` (weights 300–800); Latin/code font: `JetBrains Mono` / `Inter`.
+- Enforce RTL across navigation rails, drawers, cards, modals, and form inputs; isolate code blocks, dialogues, and URLs with LTR direction and safe wrapping.
+- Respect Android system insets (`WindowInsets`, status bar, navigation bar, display cutouts) with proper bottom padding so no button or content is ever obscured.
+
+4. NAVIGATION & CORE SCREENS (ALL 9 SECTIONS):
+- Responsive navigation: side rail/drawer on tablets and a 5-item bottom bar on phones (`داشبورد`, `درس امروز`, `تقویم`, `آزمون‌ها`, `تنظیمات`) plus a slide-over drawer with all 9 sections:
+  1. Dashboard (`داشبورد`): Hero card with day badge, circular progress ring, 4 KPI cards (completed days, streak + best streak, sessions + projects, next exam), daily 4+1 checklist with lesson triggers, 7-day week strip, and built-in Focus Timer (15/25/45 min presets, start/pause, completion toast).
+  2. Daily Lessons (`درس‌های امروز من`): Day 1–365 switcher, 3 subject cards (`ریاضی`, `پایتون`, `انگلیسی`) with duration badges, full Lesson Detail Modal (objective, explanation, Python code + output, English vocab/grammar/dialogue, exercises, challenge, mastery, "این درس را یاد گرفتم"), review/optional toggles, mark full day complete, clear ticks with confirmation modal, and persistent daily notes.
+  3. 365-Day Calendar (`تقویم ۳۶۵ روزه`): Month filter chips (`کل سال` + 12 Persian months), monthly completion bars, color-coded day cells (completed orange, selected white, pending dark), tap-to-open daily center.
+  4. 12-Month Roadmap (`نقشه راه ۱۲ ماهه`): Cards for all 12 months with grade level, math/python/english topics, and monthly project.
+  5. Exams Center (`آزمون‌ها`): 15 exams scored out of 100 (`ریاضی 30 + پایتون 40 + انگلیسی 20 + مسئله 10`), auto badges (`عالی`, `قابل قبول`, `نیاز به مرور`), weakness notes, and save state.
+  6. Projects Portfolio (`پروژه‌ها`): 12 practical projects with status selector (`شروع نشده`, `در حال انجام`, `تکمیل شده`) and notes/links.
+  7. Analytics (`آمار و پیشرفت`): Empty-state CTA when no progress exists; otherwise 4 summary cards + 12-month bar chart.
+  8. Free Resources (`منابع رایگان`): Curated cards opening external URLs in Chrome Custom Tabs / external browser.
+  9. Settings (`تنظیمات`): Editable display name, start date picker, study durations, optional German toggle, JSON Export (SAF/share sheet), JSON Import (file picker + validation), and full reset with confirmation modal.
+
+5. DELIVERABLES:
+- Complete, build-ready Android project with release-ready Gradle config.
+- Adaptive app icon matching the orange-on-obsidian `هوش` identity.
+- Brief summary of every bug, overflow, and performance issue you fixed from the attached `index.html`, plus build instructions.

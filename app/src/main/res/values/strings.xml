@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">مسیر هوش ۳۶۵</string>
+    <string name="app_subtitle">نسخه ویژه کلاس هفتم</string>
+    <string name="app_full_title">مسیر ۳۶۵ روزه مهندسی هوش مصنوعی</string>
+    <string name="cd_open_drawer">باز کردن منوی برنامه</string>
+    <string name="cd_close_drawer">بستن منوی برنامه</string>
+    <string name="cd_prev_day">روز قبل</string>
+    <string name="cd_next_day">روز بعد</string>
+    <string name="cd_close_modal">بستن پنجره</string>
+    <string name="cd_open_external_link">باز کردن منبع در مرورگر</string>
+    <string name="watermark_author" translatable="false">Behrad Barfarazi</string>
+</resources>

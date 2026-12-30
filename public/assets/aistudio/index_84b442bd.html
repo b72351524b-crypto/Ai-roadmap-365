@@ -1,0 +1,334 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسیر ۳۶۵ روزه مهندسی هوش مصنوعی — نسخه ویژه کلاس هفتم</title>
+  <!-- فونت فارسی Vazirmatn و فونت کد JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              bg: '#0B0B0D',
+              sidebar: '#101013',
+              card: '#16161A',
+              cardHover: '#1C1C21',
+              border: '#2A2A32',
+              muted: '#A1A1AA',
+              subtle: '#71717A'
+            },
+            brand: {
+              orange: '#FF8500',
+              orangeHover: '#FF9A2E',
+              orangeSoft: 'rgba(255, 133, 0, 0.14)',
+              orangeBorder: 'rgba(255, 133, 0, 0.35)'
+            }
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Inter', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #0B0B0D;
+      color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .ltr-code {
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', 'Inter', monospace;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #101013; }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF8500; }
+    .cal-cell {
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .cal-cell:hover { transform: scale(1.12); z-index: 10; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden bg-dark-bg text-white">
+
+  <!-- سایدبار دسکتاپ -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-dark-sidebar text-white shrink-0 sticky top-0 h-screen border-l border-dark-border z-30">
+    <div class="p-6 border-b border-dark-border">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-orange flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-brand-orange/20">
+          AI
+        </div>
+        <div>
+          <h1 class="font-bold text-base tracking-tight leading-tight">مهندسی هوش مصنوعی</h1>
+          <p class="text-[11px] text-dark-muted">نسخه ویژه کلاس هفتم</p>
+        </div>
+      </div>
+    </div>
+
+    <nav id="desktop-nav" class="flex-1 p-4 space-y-1 overflow-y-auto"></nav>
+
+    <div class="p-4 border-t border-dark-border">
+      <div class="bg-dark-card rounded-xl p-3.5 border border-dark-border">
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="text-dark-muted">پیشرفت سالانه</span>
+          <span id="sidebar-pct" class="font-bold text-brand-orange">۰٪</span>
+        </div>
+        <div class="w-full h-2 bg-dark-bg rounded-full overflow-hidden">
+          <div id="sidebar-bar" class="h-full bg-brand-orange rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="sidebar-days-text" class="text-[11px] text-dark-muted mt-2">۰ از ۳۶۵ روز تکمیل شده</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- هدر موبایل -->
+  <header class="md:hidden sticky top-0 z-30 bg-dark-sidebar text-white px-4 py-3 flex items-center justify-between border-b border-dark-border">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-brand-orange flex items-center justify-center font-extrabold text-sm">AI</div>
+      <div>
+        <div class="font-bold text-sm leading-tight">مسیر ۳۶۵ روزه (کلاس هفتم)</div>
+        <div id="mobile-header-sub" class="text-[10px] text-dark-muted">روز ۱ برنامه</div>
+      </div>
+    </div>
+    <button onclick="openNavDrawer()" class="p-2 rounded-lg bg-dark-card border border-dark-border text-white" aria-label="منو">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- کشوی منوی موبایل -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closeNavDrawer()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 bg-dark-sidebar text-white flex flex-col shadow-2xl border-l border-dark-border">
+      <div class="p-5 flex items-center justify-between border-b border-dark-border">
+        <span class="font-bold">منوی برنامه</span>
+        <button onclick="closeNavDrawer()" class="p-1.5 rounded-lg bg-dark-card border border-dark-border text-dark-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav id="mobile-drawer-nav" class="flex-1 p-4 space-y-1 overflow-y-auto"></nav>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی -->
+  <main class="flex-1 min-w-0 pb-24 md:pb-10">
+    <div id="app-content" class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 fade-in"></div>
+  </main>
+
+  <!-- نوار ناوبری پایینی موبایل -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-dark-sidebar border-t border-dark-border flex items-center justify-around px-1 py-2"></nav>
+
+  <!-- مودال جزئیات درس -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeLessonModal()"></div>
+    <div class="relative w-full max-w-3xl max-h-[90vh] bg-dark-card text-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-dark-border">
+      <div id="lesson-modal-header" class="p-5 bg-dark-sidebar border-b border-dark-border flex items-start justify-between gap-4"></div>
+      <div id="lesson-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5"></div>
+      <div id="lesson-modal-footer" class="p-4 bg-dark-sidebar border-t border-dark-border flex flex-wrap items-center justify-between gap-3"></div>
+    </div>
+  </div>
+
+  <!-- مودال تاییدیه (جایگزین confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
+    <div class="relative w-full max-w-md bg-dark-card rounded-2xl shadow-2xl p-6 border border-dark-border text-white">
+      <div class="w-12 h-12 rounded-xl bg-brand-orangeSoft text-brand-orange flex items-center justify-center mb-4">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+      </div>
+      <h3 id="confirm-title" class="text-lg font-bold mb-2">تایید عملیات</h3>
+      <p id="confirm-desc" class="text-sm text-dark-muted leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl border border-dark-border bg-dark-bg text-sm font-medium hover:bg-dark-cardHover">انصراف</button>
+        <button id="confirm-action-btn" class="px-4 py-2.5 rounded-xl bg-brand-orange text-white text-sm font-bold hover:bg-brand-orangeHover">تایید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-4 left-4 right-4 sm:right-auto sm:w-80 z-[70] space-y-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ابزارهای کمکی و فارسی‌سازی اعداد
+    // =========================================================================
+    const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    function toFa(num) {
+      return String(num).replace(/\d/g, d => faDigits[d]);
+    }
+
+    const PERSIAN_MONTHS = [
+      { name: 'فروردین', days: 31 }, { name: 'اردیبهشت', days: 31 }, { name: 'خرداد', days: 31 },
+      { name: 'تیر', days: 31 }, { name: 'مرداد', days: 31 }, { name: 'شهریور', days: 31 },
+      { name: 'مهر', days: 30 }, { name: 'آبان', days: 30 }, { name: 'آذر', days: 30 },
+      { name: 'دی', days: 30 }, { name: 'بهمن', days: 30 }, { name: 'اسفند', days: 29 }
+    ];
+
+    const PERSIAN_WEEKDAYS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+    function getDayMonthInfo(dayNum) {
+      let rem = dayNum;
+      for (let i = 0; i < PERSIAN_MONTHS.length; i++) {
+        if (rem <= PERSIAN_MONTHS[i].days) {
+          return { monthIndex: i, monthName: PERSIAN_MONTHS[i].name, dayOfMonth: rem, monthDays: PERSIAN_MONTHS[i].days };
+        }
+        rem -= PERSIAN_MONTHS[i].days;
+      }
+      return { monthIndex: 11, monthName: 'اسفند', dayOfMonth: 29, monthDays: 29 };
+    }
+
+    function getFormattedStartDateOffset(dayNum) {
+      const start = state.settings.startDate ? new Date(state.settings.startDate + 'T00:00:00') : new Date();
+      const target = new Date(start);
+      target.setDate(start.getDate() + (dayNum - 1));
+      try {
+        return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(target);
+      } catch {
+        return target.toISOString().split('T')[0];
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'warn'
+        ? 'bg-brand-orange text-white border-white'
+        : 'bg-dark-card text-white border-brand-orange';
+      el.className = `pointer-events-auto ${cls} border border-dark-border border-r-4 rounded-xl px-4 py-3 shadow-2xl text-sm font-medium flex items-center gap-2.5 fade-in`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'warn' ? 'bg-white' : 'bg-brand-orange'} shrink-0"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmModal(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('confirm-action-btn').onclick = () => {
+        closeConfirmModal();
+        onConfirm();
+      };
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 2. سرفصل‌های ۱۲ ماهه ویژه کلاس هفتم (ریاضی پایه تا هفتم، انگلیسی مکالمه و لغت، پایتون صفر)
+    // =========================================================================
+    const ROADMAP_MONTHS = [
+      {
+        month: 1, title: 'شروع بی‌دردسر و پایه‌های طلایی', level: 'پایه چهارم و پنجم',
+        math: ['جمع ذهنی و انتقال ساده', 'تفریق و قرض گرفتن راحت', 'جدول ضرب ۲ تا ۵', 'جدول ضرب ۶ تا ۱۰', 'تقسیم به زبان ساده', 'ترتیب عملیات با پرانتز'],
+        python: ['کامپیوتر فقط حرف گوش می‌دهد (print)', 'چاپ اسم و شهر در دو خط', 'یادداشت گذاشتن با # (کامنت)', 'ذخیره اطلاعات در جعبه (متغیر)', 'فرق متن و عدد در پایتون', 'حرف زدن با کاربر (input)'],
+        english: ['سلام و احوال‌پرسی روزمره', 'معرفی خود با I am', 'ضمایر (I, you, he, she, we, they)', 'مکالمه کوتاه با دوست جدید', 'کلمات مدرسه و اتاق', 'سوال پرسیدن با Are you'],
+        project: 'کارت معرفی خودم با پایتون'
+      },
+      {
+        month: 2, title: 'کسر، اعشار و اولین جملات انگلیسی', level: 'پایه پنجم و ششم',
+        math: ['مفهوم واقعی کسر با مثال پیتزا', 'کسرهای مساوی (معادل)', 'ساده کردن کسرها', 'جمع و تفریق کسرهای هم‌مخرج', 'اعداد اعشاری با مثال پول و خط‌کش', 'تبدیل کسر ساده به اعشار'],
+        python: ['تبدیل متن به عدد با int()', 'ماشین جمع دو عدد', 'ماشین تفریق و ضرب دو عدد', 'تقسیم و عدد اعشاری با float()', 'چاپ شیک با f-string', 'مرور ساخت ابزار کوچک'],
+        english: ['جملات روزمره با I like / I want', 'مکالمه در مغازه و خرید', 'ساعت و اعداد ۱ تا ۱۰۰', 'زمان حال ساده (Everyday habits)', 'منفی کردن با don’t', 'سوال با Do you'],
+        project: 'ماشین حساب جیبی ساده'
+      },
+      {
+        month: 3, title: 'اعداد منفی هفتم و تصمیم‌گیری در کد', level: 'ورود به کلاس هفتم',
+        math: ['اعداد مثبت و منفی با مثال دماسنج', 'مقایسه اعداد روی محور', 'جمع اعداد مثبت و منفی', 'تفریق اعداد صحیح', 'قرینه عدد و قدر مطلق ساده', 'درصدگیری ساده (۵۰٪ و ۱۰٪)'],
+        python: ['مقایسه دو عدد (==, >, <)', 'مفهوم درست و غلط (True / False)', 'شرط ساده با if (اگر)', 'در غیر این صورت با else', 'چند حالت مختلف با elif', 'ساخت برنامه قبولی یا مردودی'],
+        english: ['کلمات پرسشی (What, Where, Who)', 'مکالمه درباره خانواده', 'توصیف اشیا با رنگ و اندازه', 'زمان حال استمراری (الان چیکار می‌کنم)', 'واژگان پرکاربرد اینترنت', 'خواندن دیالوگ ۵ خطی'],
+        project: 'برنامه تشخیص نمره و تشویق'
+      },
+      {
+        month: 4, title: 'معادلات ساده هفتم و حلقه‌ها', level: 'کلاس هفتم',
+        math: ['عددهای مجهول (مثل جای خالی □)', 'تبدیل جای خالی به x', 'حل معادله یک‌مرحله‌ای با جمع/تفریق', 'حل معادله یک‌مرحله‌ای با ضرب/تقسیم', 'نسبت و تناسب روزمره', 'حل مسائل کلامی ساده'],
+        python: ['تکرار کردن کارها با حلقه for', 'شمارش خودکار با range()', 'حلقه while (تا وقتی که)', 'توقف حلقه با break', 'شمارنده امتیاز در بازی', 'ساخت بازی حدس عدد'],
+        english: ['مکالمه درباره کارهای دیروز', 'زمان گذشته ساده (افعال ساده)', 'واژگان زمان (yesterday, today, tomorrow)', 'حروف اضافه مکان (in, on, under)', 'نوشتن ۳ جمله درباره دیروز', 'درک متن کوتاه داستانی'],
+        project: 'بازی حدس عدد (با پایتون)'
+      },
+      {
+        month: 5, title: 'هندسه شیرین هفتم و توابع', level: 'کلاس هفتم',
+        math: ['نقطه، خط و پاره‌خط', 'انواع زاویه (تند، راست، باز)', 'محیط مربع و مستطیل', 'مساحت مربع، مستطیل و مثلث', 'محیط و مساحت دایره با مثال ساده', 'آشنایی با حجم مکعب'],
+        python: ['تابع یعنی یک کارخانه کوچک (def)', 'ورودی دادن به تابع', 'برگرداندن نتیجه با return', 'تابع محاسبه محیط', 'تابع محاسبه مساحت', 'مرتب کردن کد با توابع'],
+        english: ['مقایسه دو چیز (bigger, better)', 'واژگان آب‌وهوا و فصل‌ها', 'مکالمه درباره برنامه‌های آخر هفته', 'توانایی و اجازه با can / should', 'خواندن جملات راهنما در بازی‌ها', 'نوشتن ۴ جمله مقایسه‌ای'],
+        project: 'ماشین حساب هندسه هفتم'
+      },
+      {
+        month: 6, title: 'لیست‌ها و جبر مقدماتی', level: 'کلاس هفتم',
+        math: ['عبارت جبری چیست؟', 'مقدار دادن به عبارت جبری', 'ساده کردن عبارت‌های هم‌نام', 'دستگاه مختصات (نقطه‌گذاری)', 'رسم شکل روی صفحه مختصات', 'مرور نیم‌سال اول'],
+        python: ['لیست یعنی یک سبد خرید ([ ])', 'برداشتن آیتم از لیست با شماره', 'اضافه کردن با append()', 'ساخت دفترچه تلفن یا نمره (دیکشنری)', 'حلقه روی لیست‌ها', 'محاسبه میانگین نمرات با لیست'],
+        english: ['آینده با going to و will', 'مکالمه درباره هدف‌های آینده', 'لغات پرکاربرد برنامه‌نویسی (file, save, open)', 'خواندن یک متن کوتاه تکنولوژی', 'نوشتن پیام ساده به یک دوست', 'مرور مکالمه‌های ۶ ماه اول'],
+        project: 'دفترچه مدیریت نمرات درسی'
+      },
+      {
+        month: 7, title: 'توان، جذر و کار با فایل', level: 'کلاس هفتم و بالاتر',
+        math: ['مفهوم توان (ضرب تکراری)', 'توان‌های ۲ و ۳ اعداد ۱ تا ۱۰', 'مفهوم جذر (عکس توان ۲)', 'ب.م.م و ک.م.م به روش ساده', 'مرور کسرها و اعداد صحیح', 'الگوهای عددی'],
+        python: ['کار با رشته‌ها (بزرگ و کوچک کردن حروف)', 'ذخیره متن در فایل متنی', 'خواندن متن از فایل', 'جلوگیری از کرش با try/except', 'پیدا کردن خطای کد (دیباگ ساده)', 'جستجوی یک کلمه در متن'],
+        english: ['خواندن پیام‌های کوتاه خطا (Error)', 'اصطلاحات فایل و پوشه', 'نوشتن ایمیل خیلی کوتاه', 'مکالمه درباره فیلم و بازی', 'تقویت شنیداری با جملات ساده', 'یادداشت روزانه انگلیسی'],
+        project: 'دفترچه یادداشت شخصی در فایل'
+      },
+      {
+        month: 8, title: 'آمار ساده و اولین قدم در داده', level: 'مبانی علم داده',
+        math: ['میانگین (معدل) گرفتن', 'میانه (عدد وسط) و مد', 'دامنه تغییرات (بیشترین منهای کمترین)', 'خواندن نمودار میله‌ای', 'مفهوم احتمال با تاس و سکه', 'محاسبه احتمال ساده'],
+        python: ['آشنایی با کتابخانه NumPy', 'لیست عددی سریع (array)', 'محاسبه میانگین با پایتون', 'پیدا کردن بیشترین و کمترین عدد', 'جمع کل با sum()', 'مقدمات رسم نمودار'],
+        english: ['لغات آمار به انگلیسی (average, max, min)', 'توضیح دادن یک نمودار در دو جمله', 'خواندن جملات علمی خیلی ساده', 'تقویت دایره لغات فناوری', 'مکالمه کوتاه معرفی پروژه', 'تمرین تلفظ لغات تخصصی'],
+        project: 'تحلیل ساده نمرات یک کلاس'
+      },
+      {
+        month: 9, title: 'جدول‌ها با pandas و گزارش‌دهی', level: 'تحلیل داده ساده',
+        math: ['مرور آمار و درصد', 'تبدیل جدول به نمودار', 'درک مقایسه دو گروه داده', 'مرور معادلات و مختصات', 'حل مسائل ترکیبی', 'کاربرد ریاضی در زندگی'],
+        python: ['آشنایی با جدول داده (pandas)', 'باز کردن یک فایل CSV', 'دیدن ۵ ردیف اول جدول (head)', 'فیلتر کردن داده‌ها با شرط', 'حذف داده‌های خالی', 'رسم نمودار ستونی ساده'],
+        english: ['اصطلاحات جدول و داده (row, column, data)', 'خواندن توضیح کوتاه یک کتابخانه', 'نوشتن تیتر برای گزارش', 'جمله‌سازی برای توضیح نتیجه', 'مرور افعال پرکاربرد فنی', 'خلاصه‌گویی ۳ خطی'],
+        project: 'گزارش تصویری داده‌های ورزشی یا درسی'
+      },
+      
+{
+        month: 10, title: 'ورود به دنیای هوش مصنوعی', level: 'مبانی هوش مصنوعی',
+        math: ['مختصات به شکل بردار ساده', 'جمع دو بردار (جمع دو عدد هم‌جایگاه)', 'پیش‌بینی ساده روی خط', 'مرور احتمال در تصمیم‌گیری', 'مدل‌سازی یک مثال روزمره', 'تقویت محاسبه ذهنی'],
+        python: ['هوش مصنوعی و یادگیری ماشین به زبان ساده', 'داده آموزشی و داده آزمونی چیست؟', 'ویژگی (Feature) و جواب (Label)', 'آشنایی با دسته‌بندی (Classification)', 'آشنایی با پیش‌بینی عددی (Regression)', 'اجرای اولین کد ساده ML'],
+        english: ['واژگان کلیدی AI (model, train, test, predict)', 'خواندن یک پاراگراف ساده درباره AI', 'توضیح دادن هدف مدل در یک جمله', 'مکالمه درباره کاربرد هوش مصنوعی', 'خواندن مستندات ساده', 'نوشتن چکیده کوتاه'],
+        project: 'اولین آزمایش یادگیری ماشین'
+      },
+      {
+        month: 11, title: 'آموزش و سنجش دقت مدل', level: 'مبانی هوش مصنوعی',
+        math: ['آشنایی ساده با جدول اعداد (ماتریس)', 'تعداد سطر و ستون ماتریس', 'جمع دو جدول کوچک اعداد', 'مفهوم خطا (اختلاف واقعی و پیش‌بینی)', 'میانگین خطا', 'جمع‌بندی آمار و احتمال'],
+        python: ['آموزش مدل (fit) به زبان ساده', 'پیش‌بینی (predict) با داده جدید', 'اندازه‌گیری درصد درستی (Accuracy)', 'دیدن اشتباهات مدل', 'مفهوم حفظ کردن بیش‌ازحد (Overfitting)', 'بهتر کردن یک پیش‌بینی ساده'],
+        english: ['لغات ارزیابی (accuracy, error, result)', 'نوشتن توضیح کوتاه برای کد (README)', 'خواندن مثال‌های سایت W3Schools', 'تمرین درک مطلب انگلیسی', 'بیان نتیجه آزمایش در ۳ جمله', 'مرور واژگان سال'],
+        project: 'مدل پیش‌بینی ساده (مثلاً قبولی یا قیمت)'
+      },
+      {
+        month: 12, title: 'پروژه نهایی و جشن پیشرفت', level: 'جمع‌بندی سال اول',
+        math: ['مرور نقاط ضعف چهار عمل و کسر', 'مرور اعداد صحیح و معادلات هفتم', 'مرور هندسه پایه هفتم', 'مرور آمار و میانگین', 'کاربرد ریاضی در پروژه نهایی', 'ارزیابی کل سال'],
+        python: ['ترکیب همه مهارت‌های یادگرفته‌شده', 'مرتب‌سازی فایل‌های پروژه', 'تست و برطرف کردن خطاها', 
